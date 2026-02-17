@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Professional Portfolio | Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-color: #0f1419;
+    --lamp-shade: #f5f0e6;
+    --lamp-base: #d1ccc2;
+    --glow-color: rgba(255, 214, 110, 0.25);
+    --accent: #d4a373;
+    --text-muted: #a0a0a0;
+    --card-bg: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.08);
+    --on: 0;
+    --transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--bg-color), #1a1f27);
+    color: #fff;
+
+    min-height:100vh;
+    overflow-x:hidden;
+    transition: background var(--transition);
+}
+
+
+body::before {
+    content:"";
+    position:absolute;
+    top:120px;          /* adjust if needed */
+    left:50%;
+    transform:translateX(-50%);
+    width:400px;
+    height:300px;
+    background: radial-gradient(circle at 50% 35%, var(--glow-color), transparent 70%);
+    opacity:var(--on);
+    transition:opacity var(--transition);
+    pointer-events:none;
+    z-index:0;
+}
+
+.container {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6vmin;
+    flex-wrap:wrap;
+    padding:60px 20px;
+}
+
+/* Lamp */
+.lamp-wrapper{ width:250px; height:360px; }
+.lamp-svg{ width:100%; height:100%; }
+.lamp-shade{ fill:var(--lamp-shade); transition:var(--transition); }
+[data-on="true"] .lamp-shade{ fill:#fff; filter:drop-shadow(0 0 40px rgba(255,220,100,0.5)); }
+.lamp-base{ fill:var(--lamp-base); }
+.inner-glow{ fill:#ffdb8a; opacity:0; transition:var(--transition); filter:blur(15px); }
+[data-on="true"] .inner-glow{ opacity:0.7; }
+.cord-line{ stroke:#555; stroke-width:2; }
+.cord-bead{ fill:var(--accent); }
+.cord-hit{ cursor:pointer; }
+
+/* Portfolio Panel */
+.portfolio{
+    max-width:1000px;
+    width:100%;
+    margin:0 auto;   /* ✅ centers horizontally */
+    padding:40px 20px;
+
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.8s ease;
+    pointer-events:none;
+}
+
+.portfolio.active{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:all;
+}
+
+.hero{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.profile-pic{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--accent);
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+header h1{
+    font-size:2.5rem;
+    font-weight:800;
+}
+
+header p{
+    color:var(--text-muted);
+    margin-top:8px;
+}
+
+.section{
+    margin-top:40px;
+}
+
+.section h2{
+    font-size:1.1rem;
+    margin-bottom:15px;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.section p{
+    color:var(--text-muted);
+    line-height:1.7;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:var(--card-bg);
+    padding:18px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    transition:0.3s;
+}
+
+.card:hover{
+    border-color:var(--accent);
+    transform:translateY(-6px);
+}
+
+.badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.07);
+    padding:6px 14px;
+    border-radius:20px;
+    margin:6px 6px 0 0;
+    font-size:0.8rem;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:1px;
+    padding:10px 20px;
+    background:linear-gradient(135deg,var(--accent),#e6b860);
+    color:#111;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.9rem;
+    transition:0.3s;
+}
+
+.btn:hover{ transform:translateY(-3px); }
+
+footer{
+    margin-top:50px;
+    font-size:0.85rem;
+    color:var(--text-muted);
+    border-top:1px solid var(--border);
+    padding-top:20px;
+}
+
+@media(max-width:768px){
+    .container{ flex-direction:column; }
+    .hero{ flex-direction:column; text-align:center; }
+}
+</style>
+</head>
+<body data-on="false">
+
+<div class="container">
+
+<div class="lamp-wrapper">
+<svg class="lamp-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+<ellipse class="inner-glow" cx="100" cy="110" rx="60" ry="30" />
+<rect class="lamp-base" x="92" y="100" width="16" height="160" rx="8" />
+<rect class="lamp-base" x="60" y="250" width="80" height="12" rx="6" />
+<g class="pull-cord">
+<line class="cord-line" x1="130" y1="110" x2="130" y2="180" />
+<circle class="cord-bead" cx="130" cy="190" r="6" />
+<circle class="cord-hit" cx="130" cy="190" r="25" fill="transparent" />
+</g>
+<path class="lamp-shade" d="M30 110 C 30 50, 170 50, 170 110 C 170 125, 30 125, 30 110 Z" />
+</svg>
+</div>
+<h1>Welcome</h1> <p>Tap the lamp to illuminate my portfolio</p> </div>
+
+<div class="portfolio">
+
+<div class="hero">
+    <!-- Replace profile.jpg with your image file name -->
+    <img src="seme.jpeg" alt="Profile Picture" class="profile-pic">
+
+    <div>
+        <header>
+            <h1>Yussuf Abdisemed</h1>
+            <p>ICT Technician | Networking | Rust Systems Programming | AI Integration</p>
+        </header>
+       <a href="latest cv (1).pdf" download="latest cv (1).pdf" class="btn">
+    Download CV
+</a>
+    </div>
+</div>
+
+<div class="section">
+<h2>Professional Summary</h2>
+<p>Focused on building secure, scalable, and performance-driven systems. Strong foundation in networking principles, backend development with Rust, and modern software engineering best practices.</p>
+</div>
+
+<div class="section">
+<h2>Projects</h2>
+<div class="grid">
+<div class="card">
+<strong>Network Simulation Tool</strong>
+<p>Python-based simulator demonstrating subnetting, routing logic, and TCP/IP fundamentals.</p>
+</div>
+<div class="card">
+<strong>Rust Backend API</strong>
+<p>High-performance RESTful service built with Rust emphasizing concurrency and memory safety.</p>
+</div>
+<div class="card">
+<strong>AI Workflow Integration</strong>
+<p>Integrated AI APIs into automation tools to enhance productivity and system intelligence.</p>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Technical Skills</h2>
+<span class="badge">Rust</span>
+<span class="badge">Python</span>
+<span class="badge">JavaScript</span>
+<span class="badge">Networking (TCP/IP)</span>
+<span class="badge">REST APIs</span>
+<span class="badge">Git & GitHub</span>
+<span class="badge">System Design</span>
+</div>
+
+<div class="section">
+<h2>Contact</h2>
+<p>Email:semedo6940@gmailcom</p>
+<p>Open to internships and junior software engineering roles.</p>
+</div>
+
+<footer>
+© 2026 Yussuf. All rights reserved.
+</footer>
+
+</div>
+
+</div>
+
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/Draggable.min.js"></script>
+
+<script>
+gsap.registerPlugin(Draggable);
+const root=document.documentElement;
+const body=document.body;
+const portfolio=document.querySelector('.portfolio');
+const cordBead=document.querySelector('.cord-bead');
+const cordLine=document.querySelector('.cord-line');
+const hitArea=document.querySelector('.cord-hit');
+let isOn=false;
+Draggable.create(hitArea,{type:"y",bounds:{minY:0,maxY:60},
+onDrag:function(){gsap.set(cordBead,{y:this.y});gsap.set(cordLine,{attr:{y2:180+this.y}});},
+onRelease:function(){if(this.y>30)toggleLamp();gsap.to([cordBead,hitArea],{y:0,duration:0.5,ease:"back.out(2.5)"});gsap.to(cordLine,{attr:{y2:180},duration:0.5});}});
+function toggleLamp(){isOn=!isOn;body.setAttribute('data-on',isOn);root.style.setProperty('--on',isOn?1:0);if(isOn){portfolio.classList.add('active');gsap.to(body,{backgroundColor:"#1c1f24",duration:0.6});}else{portfolio.classList.remove('active');gsap.to(body,{backgroundColor:"#121417",duration:0.6});}}
+</script>
+
+</body>
+</html>
